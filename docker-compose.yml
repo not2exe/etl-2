@@ -16,7 +16,7 @@ services:
     restart: always
 
   airflow:
-    image: apache/airflow:slim-2.10.4-python3.9
+    image: apache/airflow:2.10.4-python3.9
     environment:
       AIRFLOW__CORE__EXECUTOR: SequentialExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
@@ -24,12 +24,12 @@ services:
       AIRFLOW__WEBSERVER__SECRET_KEY: 'secret'
       AIRFLOW__WEBSERVER__WORKERS: 1
       AIRFLOW_CONN_POSTGRES_DEFAULT: postgresql://airflow:airflow@postgres:5432/airflow
-      _PIP_ADDITIONAL_REQUIREMENTS: apache-airflow-providers-postgres psycopg2-binary requests pandas
+      _PIP_ADDITIONAL_REQUIREMENTS: apache-airflow-providers-postgres apache-airflow-providers-standard psycopg2-binary requests pandas
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
     ports:
-      - "8080:8080"
+      - "8082:8080"
     command: standalone
     user: "${AIRFLOW_UID:-50000}:0"
     depends_on:
@@ -39,7 +39,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 1500M
+          memory: 2500M
 
 volumes:
   postgres-db-volume:
